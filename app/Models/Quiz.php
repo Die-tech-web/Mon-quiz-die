@@ -14,6 +14,9 @@ class Quiz extends Model
      */
     public function questions(): BelongsToMany
     {
-        return $this->belongsToMany(Question::class);
+        // Forcer le nom de la table pivot afin qu'il corresponde à la
+        // migration (question_quiz) et éviter les insertions dans une table
+        // inexistante.
+        return $this->belongsToMany(Question::class, 'question_quiz');
     }
 }

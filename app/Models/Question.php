@@ -22,6 +22,8 @@ class Question extends Model
      */
     public function quizzes(): BelongsToMany
     {
-        return $this->belongsToMany(Quiz::class);
+        // Préciser le nom de la table pivot pour éviter les erreurs si la
+        // migration utilise un nom différent de la convention Eloquent.
+        return $this->belongsToMany(Quiz::class, 'question_quiz');
     }
 }

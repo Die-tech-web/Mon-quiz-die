@@ -35,7 +35,8 @@ class QuestionRepository implements QuestionRepositoryInterface
             return Question::inRandomOrder()->limit($n)->with('tags')->get();
         }
 
-        $selectedQuestions = collect();
+        // Utiliser une Eloquent Collection pour respecter le type de retour
+        $selectedQuestions = new Collection();
         $totalWeight = array_sum($filters);
 
         foreach ($filters as $tag => $weight) {
